@@ -12,11 +12,39 @@
 
     <title>Gabriel Piercecchi | Cybersecurity Consultant</title>
 
+    <!-- Link previews (LinkedIn, WhatsApp, Teams, X...) -->
+    <link rel="canonical" href="https://gabrielpiercecchi.github.io/gabriel.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Gabriel Piercecchi">
+    <meta property="og:title" content="Gabriel Piercecchi | Cybersecurity Consultant">
+    <meta property="og:description"
+        content="Cybersecurity Consultant at Cluster Reply and Computer &amp; Automation Engineer. Microsoft Security, identity protection, software development and cloud technologies.">
+    <meta property="og:url" content="https://gabrielpiercecchi.github.io/gabriel.github.io/">
+    <meta property="og:image" content="https://gabrielpiercecchi.github.io/gabriel.github.io/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gabriel Piercecchi — Cybersecurity Consultant">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gabriel Piercecchi | Cybersecurity Consultant">
+    <meta name="twitter:description"
+        content="Cybersecurity Consultant at Cluster Reply. Microsoft Security, identity protection, software development and cloud technologies.">
+    <meta name="twitter:image" content="https://gabrielpiercecchi.github.io/gabriel.github.io/assets/img/og-image.jpg">
+
     <!-- External libraries -->
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+
+    <!-- Apply the saved theme before the page renders (avoids a flash) -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        } catch (e) {}
+    </script>
 
     <!-- ALL CUSTOM CSS IS INSIDE INDEX.HTML -->
     <style>
@@ -58,6 +86,55 @@
         }
 
 
+        /* SECTIONS - same spacing between every macro category */
+
+        .page-section {
+            padding: 32px 0;
+        }
+
+        .page-section > h2 {
+            margin-top: 10px;
+        }
+
+
+        /* NAVIGATION */
+
+        .w3-sidebar .nav-item {
+            padding: 10px 4px !important;
+        }
+
+        .w3-sidebar .nav-item i {
+            font-size: 24px;
+        }
+
+        .w3-sidebar .nav-item p {
+            margin: 4px 0 0;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        .w3-sidebar .nav-item.is-active {
+            background-color: #000 !important;
+        }
+
+        .mobile-bar {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .mobile-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .mobile-bar .w3-bar-item {
+            flex: 0 0 auto;
+            float: none;
+            padding: 10px 12px;
+        }
+
+
         /* ABOUT ME */
 
         .intro {
@@ -94,6 +171,10 @@
             border-left: 3px solid #777;
             padding: 0 0 8px 18px;
             margin-bottom: 28px;
+        }
+
+        .career-item:last-child {
+            margin-bottom: 0;
         }
 
         .career-item h3 {
@@ -190,6 +271,11 @@
 
         .contact-row i {
             width: 40px;
+            vertical-align: middle;
+        }
+
+        .hero-cv {
+            margin: 18px 0 28px;
         }
 
 
@@ -203,6 +289,10 @@
 
             #home {
                 padding-top: 72px !important;
+            }
+
+            .page-section {
+                scroll-margin-top: 40px;
             }
 
             .projects-grid {
@@ -220,6 +310,106 @@
             .projects-grid {
                 grid-template-columns: 1fr;
             }
+        }
+
+        /* THEME TOGGLE */
+
+        .theme-toggle {
+            background: none;
+            border: 0;
+            color: inherit;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+
+
+        /* LIGHT THEME (overrides the default dark theme) */
+
+        html[data-theme="light"] body,
+        html[data-theme="light"] .w3-black {
+            background-color: #f7f7f5 !important;
+            color: #1c1c1c !important;
+        }
+
+        html[data-theme="light"] .w3-sidebar {
+            background: #e9e9e6;
+        }
+
+        html[data-theme="light"] .w3-sidebar .w3-button,
+        html[data-theme="light"] .w3-sidebar .theme-toggle {
+            color: #1c1c1c !important;
+        }
+
+        html[data-theme="light"] .w3-sidebar .nav-item.is-active,
+        html[data-theme="light"] .w3-button:hover,
+        html[data-theme="light"] .w3-hover-black:hover {
+            background-color: #d6d6d2 !important;
+            color: #000 !important;
+        }
+
+        html[data-theme="light"] .w3-text-light-grey,
+        html[data-theme="light"] .w3-text-white {
+            color: #1c1c1c !important;
+        }
+
+        html[data-theme="light"] .w3-text-grey,
+        html[data-theme="light"] .muted,
+        html[data-theme="light"] .career-item .dates,
+        html[data-theme="light"] .project-card .eyebrow {
+            color: #5f5f5f !important;
+        }
+
+        html[data-theme="light"] .skill-group h4 {
+            color: #1c1c1c;
+        }
+
+        html[data-theme="light"] .skill-group p,
+        html[data-theme="light"] .project-card p {
+            color: #3d3d3d;
+        }
+
+        html[data-theme="light"] .career-item {
+            border-left-color: #b5b5b0;
+        }
+
+        html[data-theme="light"] .project-card {
+            background: #ffffff;
+            border-color: #d4d4cf;
+        }
+
+        html[data-theme="light"] .project-card .tech {
+            color: #2b2b2b;
+        }
+
+        html[data-theme="light"] .project-card a {
+            color: #1c1c1c;
+        }
+
+        html[data-theme="light"] .project-card a:hover {
+            color: #5f5f5f;
+        }
+
+        html[data-theme="light"] .w3-light-grey {
+            background-color: #1c1c1c !important;
+            color: #f1f1f1 !important;
+        }
+
+        html[data-theme="light"] .w3-light-grey.w3-button:hover {
+            background-color: #444 !important;
+            color: #fff !important;
+        }
+
+        html[data-theme="light"] hr {
+            border-top-color: #8a8a85;
+        }
+
+        html[data-theme="light"] a:focus-visible {
+            outline-color: #1c1c1c;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -246,33 +436,52 @@
             style="width:100%"
         >
 
-        <a href="#home"
-           class="w3-bar-item w3-button w3-padding-large w3-black">
-
-            <i class="fa fa-home w3-xxlarge" aria-hidden="true"></i>
+        <a href="#home" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-home" aria-hidden="true"></i>
             <p>HOME</p>
         </a>
 
-        <a href="#about"
-           class="w3-bar-item w3-button w3-padding-large w3-hover-black">
-
-            <i class="fa fa-user w3-xxlarge" aria-hidden="true"></i>
+        <a href="#about" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-user" aria-hidden="true"></i>
             <p>ABOUT</p>
         </a>
 
-        <a href="#projects"
-           class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+        <a href="#experience" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-briefcase" aria-hidden="true"></i>
+            <p>EXPERIENCE</p>
+        </a>
 
-            <i class="fa fa-code w3-xxlarge" aria-hidden="true"></i>
+        <a href="#education" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-graduation-cap" aria-hidden="true"></i>
+            <p>EDUCATION</p>
+        </a>
+
+        <a href="#projects" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-code" aria-hidden="true"></i>
             <p>PROJECTS</p>
         </a>
 
-        <a href="#contact"
-           class="w3-bar-item w3-button w3-padding-large w3-hover-black">
+        <a href="#certifications" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-certificate" aria-hidden="true"></i>
+            <p>CERTIFICATIONS</p>
+        </a>
 
-            <i class="fa fa-envelope w3-xxlarge" aria-hidden="true"></i>
+        <a href="#skills" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-wrench" aria-hidden="true"></i>
+            <p>SKILLS</p>
+        </a>
+
+        <a href="#contact" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-envelope" aria-hidden="true"></i>
             <p>CONTACT</p>
         </a>
+
+        <button type="button"
+                class="theme-toggle nav-item w3-bar-item w3-button w3-hover-black"
+                aria-label="Switch to light theme">
+            <i class="fa fa-sun-o" aria-hidden="true"></i>
+            <p class="theme-label">LIGHT</p>
+        </button>
 
     </nav>
 
@@ -283,31 +492,22 @@
          id="myNavbar"
          aria-label="Mobile navigation">
 
-        <div class="w3-bar w3-black w3-opacity w3-hover-opacity-off w3-center w3-small">
+        <div class="mobile-bar w3-bar w3-black w3-opacity w3-hover-opacity-off w3-small">
 
-            <a href="#home"
-               class="w3-bar-item w3-button"
-               style="width:25% !important">
-                HOME
-            </a>
+            <a href="#home" class="w3-bar-item w3-button">HOME</a>
+            <a href="#about" class="w3-bar-item w3-button">ABOUT</a>
+            <a href="#experience" class="w3-bar-item w3-button">EXPERIENCE</a>
+            <a href="#education" class="w3-bar-item w3-button">EDUCATION</a>
+            <a href="#projects" class="w3-bar-item w3-button">PROJECTS</a>
+            <a href="#certifications" class="w3-bar-item w3-button">CERTIFICATIONS</a>
+            <a href="#skills" class="w3-bar-item w3-button">SKILLS</a>
+            <a href="#contact" class="w3-bar-item w3-button">CONTACT</a>
 
-            <a href="#about"
-               class="w3-bar-item w3-button"
-               style="width:25% !important">
-                ABOUT
-            </a>
-
-            <a href="#projects"
-               class="w3-bar-item w3-button"
-               style="width:25% !important">
-                PROJECTS
-            </a>
-
-            <a href="#contact"
-               class="w3-bar-item w3-button"
-               style="width:25% !important">
-                CONTACT
-            </a>
+            <button type="button"
+                    class="theme-toggle w3-bar-item w3-button"
+                    aria-label="Switch to light theme">
+                <i class="fa fa-sun-o" aria-hidden="true"></i>
+            </button>
 
         </div>
     </nav>
@@ -336,6 +536,15 @@
                 Software Engineering
             </p>
 
+            <p class="hero-cv">
+                <a href="./assets/pdf/Gabriel_Piercecchi_CV.pdf"
+                   download="Gabriel_Piercecchi_CV.pdf"
+                   class="w3-button w3-light-grey w3-padding-large">
+                    <i class="fa fa-download" aria-hidden="true"></i>
+                    Download CV
+                </a>
+            </p>
+
             <img
                 src="./assets/img/copertina.png"
                 alt="Personal website cover"
@@ -348,7 +557,7 @@
 
         <!-- ABOUT ME -->
 
-        <section class="w3-content w3-padding-64"
+        <section class="w3-content page-section"
                  id="about"
                  aria-labelledby="about-title">
 
@@ -393,83 +602,6 @@
             </p>
 
 
-            <!-- SKILLS -->
-
-            <h3 class="w3-padding-16 w3-text-light-grey">
-                My Skills
-            </h3>
-
-            <div class="skill-group">
-
-                <h4>
-                    <i class="fa fa-shield" aria-hidden="true"></i>
-                    Cybersecurity &amp; Microsoft Security
-                </h4>
-
-                <p>
-                    Microsoft Sentinel ·
-                    Microsoft Defender for Endpoint ·
-                    Microsoft Defender for Cloud Apps ·
-                    Microsoft Entra ID ·
-                    SIEM · SOC ·
-                    Security Monitoring ·
-                    Identity &amp; Authentication Security
-                </p>
-
-            </div>
-
-            <div class="skill-group">
-
-                <h4>
-                    <i class="fa fa-cogs" aria-hidden="true"></i>
-                    Security Automation &amp; Cloud
-                </h4>
-
-                <p>
-                    KQL ·
-                    Azure Log Analytics ·
-                    Azure Logic Apps ·
-                    Security Alerts ·
-                    Microsoft Azure ·
-                    Cloud Security ·
-                    AI Agents (currently exploring)
-                </p>
-
-            </div>
-
-            <div class="skill-group">
-
-                <h4>
-                    <i class="fa fa-code" aria-hidden="true"></i>
-                    Programming &amp; Development
-                </h4>
-
-                <p>
-                    Python · Java · C/C++ ·
-                    JavaScript · TypeScript · SQL ·
-                    HTML/CSS · Spring Boot · Flutter ·
-                    Docker · Git · Linux
-                </p>
-
-            </div>
-
-            <div class="skill-group">
-
-                <h4>
-                    <i class="fa fa-database" aria-hidden="true"></i>
-                    Data &amp; Other Technologies
-                </h4>
-
-                <p>
-                    PostgreSQL · MySQL · MongoDB ·
-                    Power BI · Qlik · Tableau ·
-                    TensorFlow · PyTorch ·
-                    Ethereum · Solidity · Hyperledger Besu
-                </p>
-
-            </div>
-
-
             <!-- PROFESSIONAL MILESTONES -->
 
             <div class="w3-row w3-center w3-padding-16 w3-section w3-light-grey">
@@ -497,61 +629,32 @@
             </div>
 
 
-            <!-- CV -->
+            <!-- CV DOWNLOAD -->
 
-            <p class="resume-note">
-                For my latest CV and professional details,
-                please contact me by email.
-                My online resume will be re-added when
-                the updated PDF is available.
+            <p class="w3-center w3-padding-16">
+                <a href="./assets/pdf/Gabriel_Piercecchi_CV.pdf"
+                   download="Gabriel_Piercecchi_CV.pdf"
+                   class="w3-button w3-light-grey w3-padding-large">
+                    <i class="fa fa-download" aria-hidden="true"></i>
+                    Download CV
+                </a>
             </p>
 
 
-            <!-- EDUCATION -->
-
-            <h2 class="w3-padding-24 w3-text-light-grey">
-                Education
-            </h2>
-
-            <div class="career-item">
-
-                <h3>
-                    Master's Degree in Computer and Automation Engineering
-                </h3>
-
-                <p class="dates">
-                    Università Politecnica delle Marche ·
-                    Graduated 16 October 2026 ·
-                    110/110
-                </p>
-
-                <p>
-                    Master's thesis on authentication policies,
-                    identity protection and security automation
-                    based on a PRADA Group case study.
-                </p>
-
-            </div>
-
-            <div class="career-item">
-
-                <h3>
-                    Bachelor's Degree in Computer Engineering
-                </h3>
-
-                <p class="dates">
-                    Università Politecnica delle Marche ·
-                    Graduated 22 February 2024
-                </p>
-
-            </div>
+        </section>
 
 
-            <!-- WORK EXPERIENCE -->
+        <!-- WORK EXPERIENCE -->
 
-            <h2 class="w3-padding-24 w3-text-light-grey">
+        <section class="w3-content page-section"
+                 id="experience"
+                 aria-labelledby="experience-title">
+
+            <h2 class="w3-text-light-grey" id="experience-title">
                 My Work Experience
             </h2>
+
+            <hr style="width:200px" class="w3-opacity">
 
             <div class="career-item">
 
@@ -624,9 +727,58 @@
         </section>
 
 
+        <!-- EDUCATION -->
+
+        <section class="w3-content page-section"
+                 id="education"
+                 aria-labelledby="education-title">
+
+            <h2 class="w3-text-light-grey" id="education-title">
+                Education
+            </h2>
+
+            <hr style="width:200px" class="w3-opacity">
+
+            <div class="career-item">
+
+                <h3>
+                    Master's Degree in Computer and Automation Engineering
+                </h3>
+
+                <p class="dates">
+                    Università Politecnica delle Marche ·
+                    Graduated 16 October 2026 ·
+                    110/110
+                </p>
+
+                <p>
+                    Master's thesis on authentication policies,
+                    identity protection and security automation
+                    based on a PRADA Group case study.
+                </p>
+
+            </div>
+
+            <div class="career-item">
+
+                <h3>
+                    Bachelor's Degree in Computer Engineering
+                </h3>
+
+                <p class="dates">
+                    Università Politecnica delle Marche ·
+                    Graduated 22 February 2024
+                </p>
+
+            </div>
+
+
+        </section>
+
+
         <!-- PROJECTS -->
 
-        <section class="w3-padding-64 w3-content"
+        <section class="w3-content page-section"
                  id="projects"
                  aria-labelledby="projects-title">
 
@@ -813,9 +965,152 @@
         </section>
 
 
+        <!-- CERTIFICATIONS -->
+
+        <section class="w3-content page-section"
+                 id="certifications"
+                 aria-labelledby="certifications-title">
+
+            <h2 class="w3-text-light-grey" id="certifications-title">
+                Certifications
+            </h2>
+
+            <hr style="width:200px" class="w3-opacity">
+
+            <div class="career-item">
+
+                <h3>
+                    Claude Certified Associate – Foundations
+                    <span class="w3-text-grey">
+                        — Anthropic
+                    </span>
+                </h3>
+
+                <p class="dates">
+                    Issued 26 November 2026 ·
+                    Valid until November 2027 ·
+                    Proctored exam
+                </p>
+
+                <p>
+                    Credential for client-facing and delivery practitioners:
+                    applying Claude to everyday business tasks, evaluating
+                    and refining its output, selecting the right products
+                    and models, and using Claude responsibly.
+                </p>
+
+                <p class="tech">
+                    Prompt Engineering · Model Selection ·
+                    Output Evaluation · Claude Projects ·
+                    Workflow Integration · Knowledge Management ·
+                    Troubleshooting · Responsible AI
+                </p>
+
+                <p>
+                    <a href="https://www.credly.com/badges/2346c69f-88e6-441f-8cab-cc590b11cb9c"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Show credential
+                        <i class="fa fa-external-link" aria-hidden="true"></i>
+                    </a>
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- SKILLS -->
+
+        <section class="w3-content page-section"
+                 id="skills"
+                 aria-labelledby="skills-title">
+
+            <h2 class="w3-text-light-grey" id="skills-title">
+                My Skills
+            </h2>
+
+            <hr style="width:200px" class="w3-opacity">
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-shield" aria-hidden="true"></i>
+                    Cybersecurity &amp; Microsoft Security
+                </h4>
+
+                <p>
+                    Microsoft Sentinel ·
+                    Microsoft Defender for Endpoint ·
+                    Microsoft Defender for Cloud Apps ·
+                    Microsoft Entra ID ·
+                    SIEM · SOC ·
+                    Security Monitoring ·
+                    Identity &amp; Authentication Security
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-cogs" aria-hidden="true"></i>
+                    Security Automation &amp; Cloud
+                </h4>
+
+                <p>
+                    KQL ·
+                    Azure Log Analytics ·
+                    Azure Logic Apps ·
+                    Security Alerts ·
+                    Microsoft Azure ·
+                    Cloud Security ·
+                    AI Agents ·
+                    Claude (Anthropic certified)
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-code" aria-hidden="true"></i>
+                    Programming &amp; Development
+                </h4>
+
+                <p>
+                    Python · Java · C/C++ ·
+                    JavaScript · TypeScript · SQL ·
+                    HTML/CSS · Spring Boot · Flutter ·
+                    Docker · Git · Linux
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-database" aria-hidden="true"></i>
+                    Data &amp; Other Technologies
+                </h4>
+
+                <p>
+                    PostgreSQL · MySQL · MongoDB ·
+                    Power BI · Qlik · Tableau ·
+                    TensorFlow · PyTorch ·
+                    Ethereum · Solidity · Hyperledger Besu
+                </p>
+
+            </div>
+
+
+        </section>
+
+
         <!-- CONTACT -->
 
-        <section class="w3-padding-64 w3-content"
+        <section class="w3-content page-section"
                  id="contact"
                  aria-labelledby="contact-title">
 
@@ -853,13 +1148,23 @@
                 </p>
 
                 <p class="contact-row">
-                    <i class="fa fa-telegram fa-fw w3-text-white w3-xxlarge w3-margin-right"
+                    <i class="fa fa-linkedin fa-fw w3-text-white w3-xxlarge w3-margin-right"
                        aria-hidden="true"></i>
 
-                    <a href="https://t.me/GabboP"
+                    <a href="https://www.linkedin.com/in/gabriel-piercecchi-55945a357/"
                        target="_blank"
                        rel="noopener noreferrer">
-                        Telegram: GabboP
+                        linkedin.com/in/gabriel-piercecchi
+                    </a>
+                </p>
+
+                <p class="contact-row">
+                    <i class="fa fa-file-pdf-o fa-fw w3-text-white w3-xxlarge w3-margin-right"
+                       aria-hidden="true"></i>
+
+                    <a href="./assets/pdf/Gabriel_Piercecchi_CV.pdf"
+                       download="Gabriel_Piercecchi_CV.pdf">
+                        Download my CV (PDF)
                     </a>
                 </p>
 
@@ -887,6 +1192,68 @@
     <script>
         document.getElementById('year').textContent =
             new Date().getFullYear();
+
+        // Highlight the sidebar item of the section currently on screen
+        (function () {
+            var links = document.querySelectorAll('.w3-sidebar a.nav-item');
+            var sections = Array.prototype.map.call(links, function (a) {
+                return document.querySelector(a.getAttribute('href'));
+            });
+
+            function update() {
+                var current = 0;
+                sections.forEach(function (sec, i) {
+                    if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.35) {
+                        current = i;
+                    }
+                });
+                if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+                    current = sections.length - 1;
+                }
+                links.forEach(function (a, i) {
+                    a.classList.toggle('is-active', i === current);
+                    if (i === current) a.setAttribute('aria-current', 'true');
+                    else a.removeAttribute('aria-current');
+                });
+            }
+
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
+
+        // Light / dark theme toggle (choice is remembered)
+        (function () {
+            var root = document.documentElement;
+            var toggles = document.querySelectorAll('.theme-toggle');
+
+            function render() {
+                var light = root.getAttribute('data-theme') === 'light';
+                toggles.forEach(function (btn) {
+                    btn.setAttribute('aria-label',
+                        light ? 'Switch to dark theme' : 'Switch to light theme');
+                    btn.querySelector('i').className =
+                        btn.querySelector('i').className
+                            .replace(/fa-(sun|moon)-o/, light ? 'fa-moon-o' : 'fa-sun-o');
+                    var label = btn.querySelector('.theme-label');
+                    if (label) label.textContent = light ? 'DARK' : 'LIGHT';
+                });
+                document.querySelector('meta[name="theme-color"]')
+                    .setAttribute('content', light ? '#f7f7f5' : '#000000');
+            }
+
+            toggles.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var light = root.getAttribute('data-theme') !== 'light';
+                    if (light) root.setAttribute('data-theme', 'light');
+                    else root.removeAttribute('data-theme');
+                    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
+                    render();
+                });
+            });
+
+            render();
+        })();
     </script>
 
 </body>
