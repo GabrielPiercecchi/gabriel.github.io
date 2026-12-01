@@ -1,18 +1,44 @@
 <!DOCTYPE html>
+<!--
+    Gabriel Piercecchi - personal website
+    ------------------------------------------------------------------
+    Single-page portfolio hosted on GitHub Pages.
+
+    Files:
+      index.html     page structure and content (this file)
+      assets/css/    style.css - all styles, dark theme + light theme
+      assets/js/     main.js - footer year, active menu entry, theme toggle
+      assets/icons/  favicon and home-screen icon (shield mascot)
+      assets/img/    photos and images shown on the page / in link previews
+      assets/pdf/    downloadable CV
+
+    Page order (same as the CV):
+      Home > About Me > Work Experience > Education > Projects >
+      Certifications > Skills > Languages > Contact
+
+    To update the CV, replace assets/pdf/Gabriel_Piercecchi_CV.pdf
+    keeping the same file name.
+-->
 <html lang="en">
 
 <head>
+    <!-- Basic settings: text encoding and correct scaling on phones -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
+    <!-- Description shown by Google under the page title -->
     <meta name="description"
         content="Gabriel Piercecchi — Computer and Automation Engineer and Cybersecurity Consultant. Microsoft Security, identity protection, software development and cloud technologies.">
 
+    <!-- Colour of the browser bar on mobile (changed by main.js with the theme) -->
     <meta name="theme-color" content="#000000">
 
     <title>Gabriel Piercecchi | Cybersecurity Consultant</title>
 
-    <!-- Link previews (LinkedIn, WhatsApp, Teams, X...) -->
+    <!-- Link previews: title, description and image shown when the link
+         is shared on LinkedIn, WhatsApp, Teams, Slack, X...
+         (Open Graph "og:" tags + X/Twitter "twitter:" tags).
+         If the site address changes, update the URLs below. -->
     <link rel="canonical" href="https://gabrielpiercecchi.github.io/gabriel.github.io/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Gabriel Piercecchi">
@@ -31,13 +57,20 @@
         content="Cybersecurity Consultant at Cluster Reply. Microsoft Security, identity protection, software development and cloud technologies.">
     <meta name="twitter:image" content="https://gabrielpiercecchi.github.io/gabriel.github.io/assets/img/og-image.jpg">
 
-    <!-- External libraries -->
+    <!-- External libraries (loaded from CDNs):
+         W3.CSS = layout and utility classes (w3-*)
+         Montserrat = site font (Google Fonts)
+         Font Awesome 4.7 = icons (fa fa-*) -->
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat&amp;display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
 
-    <!-- Apply the saved theme before the page renders (avoids a flash) -->
+    <!-- Apply the saved theme BEFORE the page is drawn.
+         It must stay inline here in the <head>: if it ran later
+         (e.g. in main.js) light-theme visitors would see a flash
+         of the dark page. The toggle button logic is in main.js. -->
     <script>
         try {
             if (localStorage.getItem('theme') === 'light') {
@@ -46,386 +79,24 @@
         } catch (e) {}
     </script>
 
-    <!-- ALL CUSTOM CSS IS INSIDE INDEX.HTML -->
-    <style>
-
-        /* GENERAL STYLE */
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body, h1, h2, h3, h4, h5, h6 {
-            font-family: "Montserrat", sans-serif;
-        }
-
-        .w3-sidebar {
-            width: 120px;
-            background: #222;
-        }
-
-        #main {
-            margin-left: 120px;
-        }
-
-        .w3-content {
-            max-width: 980px;
-        }
-
-        a {
-            text-underline-offset: 3px;
-        }
-
-        a:focus-visible {
-            outline: 2px solid #fff;
-            outline-offset: 4px;
-        }
-
-        .muted {
-            color: #bdbdbd;
-        }
-
-
-        /* SECTIONS - same spacing between every macro category */
-
-        .page-section {
-            padding: 32px 0;
-        }
-
-        .page-section > h2 {
-            margin-top: 10px;
-        }
-
-
-        /* NAVIGATION */
-
-        .w3-sidebar .nav-item {
-            padding: 10px 4px !important;
-        }
-
-        .w3-sidebar .nav-item i {
-            font-size: 24px;
-        }
-
-        .w3-sidebar .nav-item p {
-            margin: 4px 0 0;
-            font-size: 11px;
-            letter-spacing: .5px;
-        }
-
-        .w3-sidebar .nav-item.is-active {
-            background-color: #000 !important;
-        }
-
-        .mobile-bar {
-            display: flex;
-            overflow-x: auto;
-            white-space: nowrap;
-            scrollbar-width: none;
-        }
-
-        .mobile-bar::-webkit-scrollbar {
-            display: none;
-        }
-
-        .mobile-bar .w3-bar-item {
-            flex: 0 0 auto;
-            float: none;
-            padding: 10px 12px;
-        }
-
-
-        /* ABOUT ME */
-
-        .intro {
-            width: 100%;
-            max-width: none;
-            margin: 14px 0 24px;
-            line-height: 1.8;
-            text-align: left;
-        }
-
-
-        /* SKILLS */
-
-        .skill-group {
-            margin: 23px 0;
-        }
-
-        .skill-group h4 {
-            color: #e7e7e7;
-            font-size: 17px;
-            margin-bottom: 7px;
-        }
-
-        .skill-group p {
-            color: #c6c6c6;
-            line-height: 1.85;
-            margin-top: 0;
-        }
-
-
-        /* EDUCATION AND EXPERIENCE */
-
-        .career-item {
-            border-left: 3px solid #777;
-            padding: 0 0 8px 18px;
-            margin-bottom: 28px;
-        }
-
-        .career-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .career-item h3 {
-            margin-top: 0;
-            margin-bottom: 5px;
-            font-size: 20px;
-        }
-
-        .career-item .dates {
-            color: #a9a9a9;
-            margin: 5px 0 13px;
-        }
-
-        .career-item p {
-            line-height: 1.75;
-        }
-
-
-        /* PROJECTS - UNIFORM GRID */
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-            margin-top: 24px;
-            align-items: stretch;
-        }
-
-        .project-card {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            background: #191919;
-            border: 1px solid #424242;
-            padding: 23px;
-            margin: 0;
-            min-height: 0;
-            min-width: 0;
-        }
-
-        .project-card .project-footer {
-            margin-top: auto;
-            padding-top: 10px;
-        }
-
-        .project-card .project-footer p:last-child {
-            margin-bottom: 0;
-        }
-
-        .project-card h3 {
-            margin: 9px 0 13px;
-            font-size: 20px;
-        }
-
-        .project-card p {
-            color: #c6c6c6;
-            line-height: 1.7;
-        }
-
-        .project-card .eyebrow {
-            color: #a4a4a4;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1.8px;
-        }
-
-        .project-card .tech {
-            font-size: 12px;
-            color: #e1e1e1;
-        }
-
-        .project-card a {
-            color: #f1f1f1;
-            font-weight: bold;
-        }
-
-        .project-card a:hover {
-            color: #bdbdbd;
-        }
-
-
-        /* CONTACT */
-
-        .resume-note {
-            color: #bdbdbd;
-            font-size: 13px;
-            margin-top: 12px;
-        }
-
-        .contact-row {
-            margin-bottom: 19px;
-            overflow-wrap: anywhere;
-        }
-
-        .contact-row i {
-            width: 40px;
-            vertical-align: middle;
-        }
-
-        .hero-cv {
-            margin: 18px 0 28px;
-        }
-
-
-        /* RESPONSIVE DESIGN */
-
-        @media only screen and (max-width: 600px) {
-
-            #main {
-                margin-left: 0;
-            }
-
-            #home {
-                padding-top: 72px !important;
-            }
-
-            .page-section {
-                scroll-margin-top: 40px;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 18px;
-            }
-
-            .project-card {
-                min-height: 0;
-            }
-        }
-
-        @media (min-width: 601px) and (max-width: 840px) {
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* THEME TOGGLE */
-
-        .theme-toggle {
-            background: none;
-            border: 0;
-            color: inherit;
-            cursor: pointer;
-            font: inherit;
-        }
-
-        .theme-toggle:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 2px;
-        }
-
-
-        /* LIGHT THEME (overrides the default dark theme) */
-
-        html[data-theme="light"] body,
-        html[data-theme="light"] .w3-black {
-            background-color: #f7f7f5 !important;
-            color: #1c1c1c !important;
-        }
-
-        html[data-theme="light"] .w3-sidebar {
-            background: #e9e9e6;
-        }
-
-        html[data-theme="light"] .w3-sidebar .w3-button,
-        html[data-theme="light"] .w3-sidebar .theme-toggle {
-            color: #1c1c1c !important;
-        }
-
-        html[data-theme="light"] .w3-sidebar .nav-item.is-active,
-        html[data-theme="light"] .w3-button:hover,
-        html[data-theme="light"] .w3-hover-black:hover {
-            background-color: #d6d6d2 !important;
-            color: #000 !important;
-        }
-
-        html[data-theme="light"] .w3-text-light-grey,
-        html[data-theme="light"] .w3-text-white {
-            color: #1c1c1c !important;
-        }
-
-        html[data-theme="light"] .w3-text-grey,
-        html[data-theme="light"] .muted,
-        html[data-theme="light"] .career-item .dates,
-        html[data-theme="light"] .project-card .eyebrow {
-            color: #5f5f5f !important;
-        }
-
-        html[data-theme="light"] .skill-group h4 {
-            color: #1c1c1c;
-        }
-
-        html[data-theme="light"] .skill-group p,
-        html[data-theme="light"] .project-card p {
-            color: #3d3d3d;
-        }
-
-        html[data-theme="light"] .career-item {
-            border-left-color: #b5b5b0;
-        }
-
-        html[data-theme="light"] .project-card {
-            background: #ffffff;
-            border-color: #d4d4cf;
-        }
-
-        html[data-theme="light"] .project-card .tech {
-            color: #2b2b2b;
-        }
-
-        html[data-theme="light"] .project-card a {
-            color: #1c1c1c;
-        }
-
-        html[data-theme="light"] .project-card a:hover {
-            color: #5f5f5f;
-        }
-
-        html[data-theme="light"] .w3-light-grey {
-            background-color: #1c1c1c !important;
-            color: #f1f1f1 !important;
-        }
-
-        html[data-theme="light"] .w3-light-grey.w3-button:hover {
-            background-color: #444 !important;
-            color: #fff !important;
-        }
-
-        html[data-theme="light"] hr {
-            border-top-color: #8a8a85;
-        }
-
-        html[data-theme="light"] a:focus-visible {
-            outline-color: #1c1c1c;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-
-            html {
-                scroll-behavior: auto;
-            }
-        }
-
-    </style>
+    <!-- Favicon ("guardian" shield mascot):
+         SVG for modern browsers (sharp at any size), ICO as fallback,
+         PNG for the iPhone/iPad home screen -->
+    <link rel="icon" href="./assets/icons/favicon.ico" sizes="32x32">
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon.png">
+
+    <!-- Site styles: loaded after W3.CSS so they can override it -->
+    <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 
 <body class="w3-black">
 
-    <!-- SIDEBAR NAVIGATION -->
+    <!-- SIDEBAR NAVIGATION
+         Fixed menu on the left, shown on tablet and desktop
+         (w3-hide-small hides it on phones). Each href="#id" jumps to the
+         section with that id. main.js highlights the current entry. -->
 
     <nav class="w3-sidebar w3-bar-block w3-small w3-hide-small w3-center"
          aria-label="Main navigation">
@@ -433,7 +104,9 @@
         <img
             src="./assets/img/avatar.jpg"
             alt="Gabriel Piercecchi"
-            style="width:100%"
+            width="393"
+            height="597"
+            style="width:100%;height:auto"
         >
 
         <a href="#home" class="nav-item w3-bar-item w3-button w3-hover-black">
@@ -471,6 +144,11 @@
             <p>SKILLS</p>
         </a>
 
+        <a href="#languages" class="nav-item w3-bar-item w3-button w3-hover-black">
+            <i class="fa fa-language" aria-hidden="true"></i>
+            <p>LANGUAGES</p>
+        </a>
+
         <a href="#contact" class="nav-item w3-bar-item w3-button w3-hover-black">
             <i class="fa fa-envelope" aria-hidden="true"></i>
             <p>CONTACT</p>
@@ -486,7 +164,9 @@
     </nav>
 
 
-    <!-- MOBILE NAVIGATION -->
+    <!-- MOBILE NAVIGATION
+         Top bar shown only on phones (w3-hide-large w3-hide-medium).
+         Same entries as the sidebar; scrolls sideways if they don't fit. -->
 
     <nav class="w3-top w3-hide-large w3-hide-medium"
          id="myNavbar"
@@ -501,6 +181,7 @@
             <a href="#projects" class="w3-bar-item w3-button">PROJECTS</a>
             <a href="#certifications" class="w3-bar-item w3-button">CERTIFICATIONS</a>
             <a href="#skills" class="w3-bar-item w3-button">SKILLS</a>
+            <a href="#languages" class="w3-bar-item w3-button">LANGUAGES</a>
             <a href="#contact" class="w3-bar-item w3-button">CONTACT</a>
 
             <button type="button"
@@ -514,6 +195,15 @@
 
 
     <main class="w3-padding-large" id="main">
+
+        <!-- ==============================================================
+             PAGE SECTIONS
+             Every macro category is a <section class="page-section"> with
+             a unique id. To add a new one: copy an existing section,
+             change its id, and add a link to it in BOTH menus above
+             (sidebar + mobile bar).
+             ============================================================== -->
+
 
         <!-- HOME -->
 
@@ -546,8 +236,11 @@
             </p>
 
             <img
-                src="./assets/img/copertina.png"
+                src="./assets/img/cover.webp"
                 alt="Personal website cover"
+                width="1024"
+                height="1024"
+                fetchpriority="high"
                 class="w3-image"
                 style="width:46%;max-width:520px;height:auto"
             >
@@ -1033,21 +726,27 @@
 
             <hr style="width:200px" class="w3-opacity">
 
+            <!-- Same categories and same order as the CV (Skills section).
+                 "Microsoft Cloud, Automation & AI" is extra: those skills appear
+                 in the CV's About Me / thesis, so they sit next to security.
+                 One .skill-group per category: icon + title, then the list. -->
+
             <div class="skill-group">
 
                 <h4>
-                    <i class="fa fa-shield" aria-hidden="true"></i>
-                    Cybersecurity &amp; Microsoft Security
+                    <i class="fa fa-code fa-fw" aria-hidden="true"></i>
+                    Programming Languages
                 </h4>
 
                 <p>
-                    Microsoft Sentinel ·
-                    Microsoft Defender for Endpoint ·
-                    Microsoft Defender for Cloud Apps ·
-                    Microsoft Entra ID ·
-                    SIEM · SOC ·
-                    Security Monitoring ·
-                    Identity &amp; Authentication Security
+                    Python ·
+                    Java ·
+                    SQL ·
+                    JavaScript ·
+                    TypeScript ·
+                    Dart ·
+                    PHP ·
+                    C/C++
                 </p>
 
             </div>
@@ -1055,17 +754,35 @@
             <div class="skill-group">
 
                 <h4>
-                    <i class="fa fa-cogs" aria-hidden="true"></i>
-                    Security Automation &amp; Cloud
+                    <i class="fa fa-shield fa-fw" aria-hidden="true"></i>
+                    Cybersecurity &amp; Security Operations
                 </h4>
 
                 <p>
+                    SIEM (Splunk) ·
+                    Snort (Network IDS) ·
+                    Proxy Server (Squid) ·
+                    netfilter (iptables/nftables) ·
+                    Kali Linux ·
+                    Microsoft Sentinel ·
+                    Microsoft Defender for Endpoint ·
+                    Microsoft Defender for Cloud Apps
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-cloud fa-fw" aria-hidden="true"></i>
+                    Microsoft Cloud, Automation &amp; AI
+                </h4>
+
+                <p>
+                    Microsoft Entra ID ·
                     KQL ·
-                    Azure Log Analytics ·
                     Azure Logic Apps ·
-                    Security Alerts ·
                     Microsoft Azure ·
-                    Cloud Security ·
                     AI Agents ·
                     Claude (Anthropic certified)
                 </p>
@@ -1075,15 +792,14 @@
             <div class="skill-group">
 
                 <h4>
-                    <i class="fa fa-code" aria-hidden="true"></i>
-                    Programming &amp; Development
+                    <i class="fa fa-link fa-fw" aria-hidden="true"></i>
+                    Blockchain
                 </h4>
 
                 <p>
-                    Python · Java · C/C++ ·
-                    JavaScript · TypeScript · SQL ·
-                    HTML/CSS · Spring Boot · Flutter ·
-                    Docker · Git · Linux
+                    Ethereum ·
+                    Solidity ·
+                    Hyperledger Besu
                 </p>
 
             </div>
@@ -1091,19 +807,172 @@
             <div class="skill-group">
 
                 <h4>
-                    <i class="fa fa-database" aria-hidden="true"></i>
-                    Data &amp; Other Technologies
+                    <i class="fa fa-bar-chart fa-fw" aria-hidden="true"></i>
+                    Data Science, Machine Learning &amp; BI
                 </h4>
 
                 <p>
-                    PostgreSQL · MySQL · MongoDB ·
-                    Power BI · Qlik · Tableau ·
-                    TensorFlow · PyTorch ·
-                    Ethereum · Solidity · Hyperledger Besu
+                    Power BI ·
+                    Qlik ·
+                    Tableau ·
+                    NumPy ·
+                    SciPy ·
+                    Matplotlib ·
+                    Seaborn ·
+                    scikit-learn ·
+                    Keras ·
+                    PyTorch ·
+                    TensorFlow
                 </p>
 
             </div>
 
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-cubes fa-fw" aria-hidden="true"></i>
+                    Frameworks &amp; Platforms
+                </h4>
+
+                <p>
+                    Spring Boot ·
+                    Android Apps (Kotlin, Flutter) ·
+                    Docker &amp; Docker Compose ·
+                    Rasa ·
+                    Nginx + Gunicorn
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-wrench fa-fw" aria-hidden="true"></i>
+                    Tools
+                </h4>
+
+                <p>
+                    Git ·
+                    GitHub ·
+                    GitLab ·
+                    GitHub Desktop ·
+                    Microsoft 365 ·
+                    LaTeX ·
+                    MATLAB
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-database fa-fw" aria-hidden="true"></i>
+                    Databases
+                </h4>
+
+                <p>
+                    PostgreSQL ·
+                    MySQL ·
+                    MongoDB
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-html5 fa-fw" aria-hidden="true"></i>
+                    Web Technologies
+                </h4>
+
+                <p>
+                    HTML ·
+                    CSS
+                </p>
+
+            </div>
+
+            <div class="skill-group">
+
+                <h4>
+                    <i class="fa fa-balance-scale fa-fw" aria-hidden="true"></i>
+                    Security Governance &amp; Risk
+                </h4>
+
+                <p>
+                    Cybersecurity ·
+                    Ethical Hacking Principles ·
+                    Security Engineering ·
+                    Security Threats ·
+                    Attack Vectors ·
+                    Risk &amp; Threat Assessment ·
+                    Risk Management ·
+                    Internal Risk Management Policy ·
+                    System Security Management ·
+                    Information Security Strategy
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LANGUAGES
+             Same data as the "Language skills" section of the CV.
+             Levels follow the CEFR scale (A1 to C2): the meter has 6 segments
+             and the filled ones show the level reached. -->
+
+        <section class="w3-content page-section"
+                 id="languages"
+                 aria-labelledby="languages-title">
+
+            <h2 class="w3-text-light-grey" id="languages-title">
+                Languages
+            </h2>
+
+            <hr style="width:200px" class="w3-opacity">
+
+            <div class="lang-grid">
+
+                <div class="lang-item">
+                    <div class="lang-head">
+                        <h3>Italian</h3>
+                        <span class="lang-badge">Native</span>
+                    </div>
+                    <div class="lang-meter" role="img" aria-label="Italian: Mother tongue">
+                        <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+                    </div>
+                    <p class="lang-note">Mother tongue</p>
+                </div>
+
+                <div class="lang-item">
+                    <div class="lang-head">
+                        <h3>English</h3>
+                        <span class="lang-badge">B2</span>
+                    </div>
+                    <div class="lang-meter" role="img" aria-label="English: Independent user · listening, reading, speaking and writing">
+                        <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span>
+                    </div>
+                    <p class="lang-note">Independent user · listening, reading, speaking and writing</p>
+                </div>
+
+                <div class="lang-item">
+                    <div class="lang-head">
+                        <h3>Spanish</h3>
+                        <span class="lang-badge">B1</span>
+                    </div>
+                    <div class="lang-meter" role="img" aria-label="Spanish: Independent user · listening, reading, speaking and writing">
+                        <span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span>
+                    </div>
+                    <p class="lang-note">Independent user · listening, reading, speaking and writing</p>
+                </div>
+
+            </div>
+
+            <p class="muted lang-scale">
+                Levels based on the Common European Framework of Reference (CEFR):
+                A1–A2 basic user · B1–B2 independent user · C1–C2 proficient user.
+            </p>
 
         </section>
 
@@ -1187,74 +1056,8 @@
     </main>
 
 
-    <!-- JAVASCRIPT INSIDE INDEX.HTML -->
-
-    <script>
-        document.getElementById('year').textContent =
-            new Date().getFullYear();
-
-        // Highlight the sidebar item of the section currently on screen
-        (function () {
-            var links = document.querySelectorAll('.w3-sidebar a.nav-item');
-            var sections = Array.prototype.map.call(links, function (a) {
-                return document.querySelector(a.getAttribute('href'));
-            });
-
-            function update() {
-                var current = 0;
-                sections.forEach(function (sec, i) {
-                    if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.35) {
-                        current = i;
-                    }
-                });
-                if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
-                    current = sections.length - 1;
-                }
-                links.forEach(function (a, i) {
-                    a.classList.toggle('is-active', i === current);
-                    if (i === current) a.setAttribute('aria-current', 'true');
-                    else a.removeAttribute('aria-current');
-                });
-            }
-
-            window.addEventListener('scroll', update, { passive: true });
-            window.addEventListener('resize', update);
-            update();
-        })();
-
-        // Light / dark theme toggle (choice is remembered)
-        (function () {
-            var root = document.documentElement;
-            var toggles = document.querySelectorAll('.theme-toggle');
-
-            function render() {
-                var light = root.getAttribute('data-theme') === 'light';
-                toggles.forEach(function (btn) {
-                    btn.setAttribute('aria-label',
-                        light ? 'Switch to dark theme' : 'Switch to light theme');
-                    btn.querySelector('i').className =
-                        btn.querySelector('i').className
-                            .replace(/fa-(sun|moon)-o/, light ? 'fa-moon-o' : 'fa-sun-o');
-                    var label = btn.querySelector('.theme-label');
-                    if (label) label.textContent = light ? 'DARK' : 'LIGHT';
-                });
-                document.querySelector('meta[name="theme-color"]')
-                    .setAttribute('content', light ? '#f7f7f5' : '#000000');
-            }
-
-            toggles.forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var light = root.getAttribute('data-theme') !== 'light';
-                    if (light) root.setAttribute('data-theme', 'light');
-                    else root.removeAttribute('data-theme');
-                    try { localStorage.setItem('theme', light ? 'light' : 'dark'); } catch (e) {}
-                    render();
-                });
-            });
-
-            render();
-        })();
-    </script>
+    <!-- Site scripts: at the end of the body, so the elements already exist -->
+    <script src="./assets/js/main.js"></script>
 
 </body>
 </html>

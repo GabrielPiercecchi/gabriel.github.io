@@ -1,0 +1,567 @@
+/* ==========================================================================
+   Gabriel Piercecchi - personal website styles
+   --------------------------------------------------------------------------
+   Loaded AFTER w3.css, so the rules here override the W3.CSS defaults.
+   Several rules need !important because W3.CSS itself uses !important
+   on its utility classes (w3-black, w3-light-grey, w3-padding-*, ...).
+
+   The default look is the DARK theme. The LIGHT theme is applied by adding
+   data-theme="light" to the <html> element (see assets/js/main.js) and is
+   defined at the end of this file as a set of overrides.
+
+   Contents
+     1. General
+     2. Layout and sections
+     3. Navigation (sidebar + mobile bar)
+     4. Home
+     5. About me
+     6. Work experience / Education / Certifications
+     7. Projects
+     8. Skills
+     8b. Languages
+     9. Contact
+    10. Theme toggle button
+    11. Responsive design
+    12. Light theme overrides
+    13. Accessibility: reduced motion
+   ========================================================================== */
+
+
+/* 1. GENERAL
+   ========================================================================== */
+
+/* Smooth scrolling when clicking on the menu links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Same font as the headings for the whole site */
+body, h1, h2, h3, h4, h5, h6 {
+    font-family: "Montserrat", sans-serif;
+}
+
+/* Keep underlines a bit away from the text: easier to read */
+a {
+    text-underline-offset: 3px;
+}
+
+/* Visible outline for keyboard users (Tab key), not shown on mouse click */
+a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+/* Secondary text (subtitles, notes) */
+.muted {
+    color: #bdbdbd;
+}
+
+
+/* 2. LAYOUT AND SECTIONS
+   ========================================================================== */
+
+/* Leave room on the left for the fixed 120px sidebar */
+#main {
+    margin-left: 120px;
+}
+
+/* Maximum width of the content column, so lines stay readable */
+.w3-content {
+    max-width: 980px;
+}
+
+/* Every macro category (About, Experience, ...) uses .page-section,
+   so the space between sections is the same everywhere */
+.page-section {
+    padding: 32px 0;
+}
+
+.page-section > h2 {
+    margin-top: 10px;
+}
+
+
+/* 3. NAVIGATION
+   ========================================================================== */
+
+/* --- Sidebar (desktop and tablet) --- */
+
+.w3-sidebar {
+    width: 120px;
+    background: #222;
+}
+
+/* Compact items, so all the entries fit on a laptop screen */
+.w3-sidebar .nav-item {
+    padding: 10px 4px !important;
+}
+
+.w3-sidebar .nav-item i {
+    font-size: 24px;
+}
+
+.w3-sidebar .nav-item p {
+    margin: 4px 0 0;
+    font-size: 11px;
+    letter-spacing: .5px;
+}
+
+/* Entry of the section currently on screen (class set by main.js) */
+.w3-sidebar .nav-item.is-active {
+    background-color: #000 !important;
+}
+
+/* --- Top bar (mobile only) --- */
+
+/* One single row that can be scrolled sideways with the finger */
+.mobile-bar {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: none;          /* hide scrollbar: Firefox */
+}
+
+.mobile-bar::-webkit-scrollbar {
+    display: none;                  /* hide scrollbar: Chrome, Edge, Safari */
+}
+
+/* Each item keeps its natural width instead of shrinking */
+.mobile-bar .w3-bar-item {
+    flex: 0 0 auto;
+    float: none;
+    padding: 10px 12px;
+}
+
+
+/* 4. HOME
+   ========================================================================== */
+
+/* "Download CV" button under the subtitle */
+.hero-cv {
+    margin: 18px 0 28px;
+}
+
+
+/* 5. ABOUT ME
+   ========================================================================== */
+
+/* Introduction paragraphs */
+.intro {
+    width: 100%;
+    max-width: none;
+    margin: 14px 0 24px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+
+/* 6. WORK EXPERIENCE / EDUCATION / CERTIFICATIONS
+   ========================================================================== */
+
+/* Timeline-style entry: a vertical line on the left of each item */
+.career-item {
+    border-left: 3px solid #777;
+    padding: 0 0 8px 18px;
+    margin-bottom: 28px;
+}
+
+/* No extra space after the last item: the section padding is enough */
+.career-item:last-child {
+    margin-bottom: 0;
+}
+
+.career-item h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 20px;
+}
+
+/* Dates / place line under the title */
+.career-item .dates {
+    color: #a9a9a9;
+    margin: 5px 0 13px;
+}
+
+.career-item p {
+    line-height: 1.75;
+}
+
+
+/* 7. PROJECTS
+   ========================================================================== */
+
+/* Two columns of cards with the same height on each row */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 24px;
+    align-items: stretch;
+}
+
+/* Each card is a vertical flex box, so the footer can sit at the bottom */
+.project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #191919;
+    border: 1px solid #424242;
+    padding: 23px;
+    margin: 0;
+    min-height: 0;
+    min-width: 0;                   /* lets long words wrap inside the grid */
+}
+
+/* margin-top: auto pushes technologies + link to the bottom of the card,
+   so they line up even when the descriptions have different lengths */
+.project-card .project-footer {
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.project-card .project-footer p:last-child {
+    margin-bottom: 0;
+}
+
+.project-card h3 {
+    margin: 9px 0 13px;
+    font-size: 20px;
+}
+
+.project-card p {
+    color: #c6c6c6;
+    line-height: 1.7;
+}
+
+/* Small uppercase label above the title (e.g. "UNIVERSITY PROJECT") */
+.project-card .eyebrow {
+    color: #a4a4a4;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+}
+
+/* List of technologies used */
+.project-card .tech {
+    font-size: 12px;
+    color: #e1e1e1;
+}
+
+.project-card a {
+    color: #f1f1f1;
+    font-weight: bold;
+}
+
+.project-card a:hover {
+    color: #bdbdbd;
+}
+
+
+/* 8. SKILLS
+   ========================================================================== */
+
+.skill-group {
+    margin: 23px 0;
+}
+
+/* Category name (e.g. "Programming & Development") */
+.skill-group h4 {
+    color: #e7e7e7;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+/* List of skills of that category */
+.skill-group p {
+    color: #c6c6c6;
+    line-height: 1.85;
+    margin-top: 0;
+}
+
+
+/* 8b. LANGUAGES
+   ========================================================================== */
+
+/* One card per language, side by side (one column on phones, see section 11) */
+.lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.lang-item {
+    background: #191919;
+    border: 1px solid #424242;
+    padding: 18px 20px;
+}
+
+/* Language name on the left, level badge on the right */
+.lang-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.lang-head h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.lang-badge {
+    border: 1px solid #777;
+    padding: 2px 10px;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+/* CEFR meter: 6 segments (A1 A2 B1 B2 C1 C2), filled up to the level */
+.lang-meter {
+    display: flex;
+    gap: 4px;
+    margin: 14px 0 10px;
+}
+
+.lang-meter span {
+    flex: 1;
+    height: 6px;
+    background: #3a3a3a;
+}
+
+.lang-meter span.on {
+    background: #e6e6e6;
+}
+
+.lang-note {
+    color: #bdbdbd;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Small explanation of the CEFR levels under the cards */
+.lang-scale {
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+
+/* 9. CONTACT
+   ========================================================================== */
+
+.contact-row {
+    margin-bottom: 19px;
+    overflow-wrap: anywhere;        /* long links wrap instead of overflowing */
+}
+
+/* Fixed-width icons, vertically centred on the text */
+.contact-row i {
+    width: 40px;
+    vertical-align: middle;
+}
+
+
+/* 10. THEME TOGGLE BUTTON
+   ========================================================================== */
+
+/* It is a <button>: remove the default browser look so it matches
+   the other menu entries */
+.theme-toggle {
+    background: none;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+
+/* 11. RESPONSIVE DESIGN
+   ========================================================================== */
+
+/* Phones: the sidebar is hidden (w3-hide-small) and the top bar is shown */
+@media only screen and (max-width: 600px) {
+
+    /* No sidebar, so no left margin */
+    #main {
+        margin-left: 0;
+    }
+
+    /* Leave room for the fixed top bar */
+    #home {
+        padding-top: 72px !important;
+    }
+
+    /* When jumping to a section, keep its title below the fixed top bar */
+    .page-section {
+        scroll-margin-top: 40px;
+    }
+
+    /* Project cards in a single column */
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .project-card {
+        min-height: 0;
+    }
+
+    /* Language cards one under the other */
+    .lang-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablets: sidebar still visible, too narrow for two card columns */
+@media (min-width: 601px) and (max-width: 840px) {
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lang-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 12. LIGHT THEME OVERRIDES
+   --------------------------------------------------------------------------
+   Active when <html data-theme="light">. Each rule replaces a colour of the
+   dark theme above (or of a W3.CSS class used in index.html).
+   ========================================================================== */
+
+/* Page background and main text */
+html[data-theme="light"] body,
+html[data-theme="light"] .w3-black {
+    background-color: #f7f7f5 !important;
+    color: #1c1c1c !important;
+}
+
+/* Sidebar */
+html[data-theme="light"] .w3-sidebar {
+    background: #e9e9e6;
+}
+
+html[data-theme="light"] .w3-sidebar .w3-button,
+html[data-theme="light"] .w3-sidebar .theme-toggle {
+    color: #1c1c1c !important;
+}
+
+/* Active menu entry and hover effect */
+html[data-theme="light"] .w3-sidebar .nav-item.is-active,
+html[data-theme="light"] .w3-button:hover,
+html[data-theme="light"] .w3-hover-black:hover {
+    background-color: #d6d6d2 !important;
+    color: #000 !important;
+}
+
+/* Headings and icons that are white in the dark theme */
+html[data-theme="light"] .w3-text-light-grey,
+html[data-theme="light"] .w3-text-white {
+    color: #1c1c1c !important;
+}
+
+/* Secondary text: subtitles, dates, labels */
+html[data-theme="light"] .w3-text-grey,
+html[data-theme="light"] .muted,
+html[data-theme="light"] .career-item .dates,
+html[data-theme="light"] .project-card .eyebrow {
+    color: #5f5f5f !important;
+}
+
+/* Skills */
+html[data-theme="light"] .skill-group h4 {
+    color: #1c1c1c;
+}
+
+html[data-theme="light"] .skill-group p,
+html[data-theme="light"] .project-card p {
+    color: #3d3d3d;
+}
+
+/* Timeline line of experience / education / certifications */
+html[data-theme="light"] .career-item {
+    border-left-color: #b5b5b0;
+}
+
+/* Project cards */
+html[data-theme="light"] .project-card {
+    background: #ffffff;
+    border-color: #d4d4cf;
+}
+
+html[data-theme="light"] .project-card .tech {
+    color: #2b2b2b;
+}
+
+html[data-theme="light"] .project-card a {
+    color: #1c1c1c;
+}
+
+html[data-theme="light"] .project-card a:hover {
+    color: #5f5f5f;
+}
+
+/* Language cards and CEFR meter */
+html[data-theme="light"] .lang-item {
+    background: #ffffff;
+    border-color: #d4d4cf;
+}
+
+html[data-theme="light"] .lang-badge {
+    border-color: #8a8a85;
+}
+
+html[data-theme="light"] .lang-meter span {
+    background: #e2e2de;
+}
+
+html[data-theme="light"] .lang-meter span.on {
+    background: #1c1c1c;
+}
+
+html[data-theme="light"] .lang-note {
+    color: #5f5f5f;
+}
+
+/* Milestones box and "Download CV" buttons: light grey on dark becomes
+   dark on light, so they still stand out */
+html[data-theme="light"] .w3-light-grey {
+    background-color: #1c1c1c !important;
+    color: #f1f1f1 !important;
+}
+
+html[data-theme="light"] .w3-light-grey.w3-button:hover {
+    background-color: #444 !important;
+    color: #fff !important;
+}
+
+/* Short line under each section title */
+html[data-theme="light"] hr {
+    border-top-color: #8a8a85;
+}
+
+/* Keyboard focus outline must be dark on a light background */
+html[data-theme="light"] a:focus-visible {
+    outline-color: #1c1c1c;
+}
+
+
+/* 13. ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+
+/* Users who disabled animations in their OS get instant jumps
+   instead of smooth scrolling */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+}
