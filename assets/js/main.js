@@ -131,62 +131,164 @@ document.getElementById('year').textContent =
 
 /* 4. ANIMATED FAVICON
    --------------------------------------------------------------------------
-   The shield mascot in the browser tab blinks every few seconds, and
-   closes its eyes ("sleeps") while the visitor is on another tab.
+   The shield mascot in the browser tab is "alive":
+   - its eyes follow the mouse pointer around the page;
+   - every few seconds it does something at random: blinks, double-blinks,
+     looks around, winks, smiles (^ ^), looks surprised, tilts its head;
+   - on another tab it falls asleep (closed eyes, "z z" floating up);
+     coming back it wakes up surprised, blinks and smiles.
 
-   How: favicon.svg is loaded once, then two variants are built by
-   changing only the eyes (closed eyes = flat ellipses, no highlights).
-   The <link rel="icon" type="image/svg+xml"> is pointed at one of the
-   three versions as a data: URL.
+   How: browsers do not play animations inside a favicon, so every frame
+   is a complete SVG built here by frame(), turned into a data: URL and
+   set on <link rel="icon" type="image/svg+xml">. Frames are cached.
+   favicon.svg stays the static version (same drawing, eyes open).
 
-   Skipped when the visitor prefers reduced motion, or when the SVG
-   cannot be loaded (e.g. page opened as a local file): in both cases
-   the normal static favicon stays.
+   Skipped when the visitor prefers reduced motion: the static favicon stays.
    ========================================================================== */
 
 (function () {
     var link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
-    if (!link || !window.fetch) return;
+    if (!link) return;
     if (window.matchMedia &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    function toUrl(svg) {
-        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    var EYE = '#7dffea', INK = '#0b1320';
+
+    // One eye. mode: open | closed | happy | wide
+    function eye(cx, mode, dx, dy) {
+        var x = cx + dx, y = 30.5 + dy;
+        if (mode === 'closed') {
+            return '<path d="M' + (x - 4) + ' ' + (y + 0.5) + ' Q' + x + ' ' + (y + 3) + ' ' +
+                (x + 4) + ' ' + (y + 0.5) + '" fill="none" stroke="' + EYE +
+                '" stroke-width="2.4" stroke-linecap="round"/>';
+        }
+        if (mode === 'happy') {
+            return '<path d="M' + (x - 4) + ' ' + (y + 2) + ' Q' + x + ' ' + (y - 5) + ' ' +
+                (x + 4) + ' ' + (y + 2) + '" fill="none" stroke="' + EYE +
+                '" stroke-width="2.6" stroke-linecap="round"/>';
+        }
+        var rx = mode === 'wide' ? 4.6 : 4, ry = mode === 'wide' ? 5.6 : 4.6;
+        return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry +
+            '" fill="' + EYE + '"/><circle cx="' + (x + 1.5) + '" cy="' + (y - 1.9) +
+            '" r="' + (mode === 'wide' ? 1.8 : 1.4) + '" fill="#fff"/>';
     }
 
-    fetch(link.href)
-        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
-        .then(function (svg) {
-            // Closed eyes: flatten the eye ellipses and hide the white highlights
-            var closed = svg
-                .replace(/ry="4\.6"/g, 'ry="0.9"')
-                .replace(/r="1\.4"/g, 'r="0"');
+    // Floating "z" for the sleeping animation (n = how many are visible)
+    function zzz(n) {
+        var out = '', zs = [[47, 14, 7], [53, 6, 9]];
+        for (var i = 0; i < n && i < zs.length; i++) {
+            var x = zs[i][0], y = zs[i][1], s = zs[i][2];
+            var d = 'M' + x + ' ' + y + ' h' + s + ' l-' + s + ' ' + s + ' h' + s;
+            out += '<path d="' + d + '" fill="none" stroke="' + INK +
+                '" stroke-width="4.4" stroke-linejoin="round" stroke-linecap="round"/>' +
+                '<path d="' + d + '" fill="none" stroke="#fff"' +
+                ' stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+        }
+        return out;
+    }
 
-            var open = toUrl(svg);
-            var shut = toUrl(closed);
-            var timer = null;
+    /* s = { l, r: eye modes; dx, dy: where the eyes look; tilt: degrees;
+             mouth: smile | o; z: sleeping z count } */
+    function frame(s) {
+        var mouth = s.mouth === 'o'
+            ? '<ellipse cx="32" cy="48" rx="2.6" ry="3" fill="' + INK + '"/>'
+            : '<path d="M27 46 Q32 51.5 37 46" fill="none" stroke="' + INK +
+              '" stroke-width="2.8" stroke-linecap="round"/>';
+        var t = s.tilt || 0;
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+            '<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0" stop-color="#4ff5dc"/><stop offset="1" stop-color="#17a9c4"/>' +
+            '</linearGradient></defs>' +
+            '<g transform="rotate(' + t + ' 32 34)' + (t ? ' translate(32 34) scale(.93) translate(-32 -34)' : '') + '">' +
+            '<path d="M32 3.5 L57 11.5 V29 C57 45.5 46.5 55.5 32 61 C17.5 55.5 7 45.5 7 29 V11.5 Z"' +
+            ' fill="url(#b)" stroke="' + INK + '" stroke-width="3.2" stroke-linejoin="round"/>' +
+            '<path d="M13 15 L30 9.5" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>' +
+            '<rect x="14.5" y="21" width="35" height="19" rx="9.5" fill="' + INK + '"/>' +
+            eye(24.5, s.l, s.dx, s.dy) + eye(39.5, s.r, s.dx, s.dy) +
+            '<ellipse cx="16.5" cy="45" rx="3.4" ry="2.2" fill="#ff4f9a" fill-opacity="' + (s.l === 'happy' ? 1 : 0.85) + '"/>' +
+            '<ellipse cx="47.5" cy="45" rx="3.4" ry="2.2" fill="#ff4f9a" fill-opacity="' + (s.l === 'happy' ? 1 : 0.85) + '"/>' +
+            mouth + '</g>' + zzz(s.z || 0) + '</svg>';
+    }
 
-            function blink() {
-                link.href = shut;
-                setTimeout(function () {
-                    if (!document.hidden) link.href = open;
-                }, 160);
-                // Next blink after 2.5-6 s, so it does not look mechanical
-                timer = setTimeout(blink, 2500 + Math.random() * 3500);
-            }
+    var cache = {};
+    var gaze = { dx: 0, dy: 0 };   // where the mouse is, as eye offset
+    var busy = false;              // true while an action is playing
 
-            // Other tab: sleep with eyes closed. Back on the page: wake up.
-            document.addEventListener('visibilitychange', function () {
-                clearTimeout(timer);
-                if (document.hidden) {
-                    link.href = shut;
-                } else {
-                    link.href = open;
-                    timer = setTimeout(blink, 1200);
-                }
-            });
+    function show(part) {
+        var s = { l: 'open', r: 'open', dx: gaze.dx, dy: gaze.dy, tilt: 0, mouth: 'smile', z: 0 };
+        for (var k in part) s[k] = part[k];
+        var key = JSON.stringify(s);
+        if (!cache[key]) cache[key] = 'data:image/svg+xml,' + encodeURIComponent(frame(s));
+        if (link.href !== cache[key]) link.href = cache[key];
+    }
 
-            timer = setTimeout(blink, 2000);
-        })
-        .catch(function () { /* keep the static favicon */ });
+    // Actions: lists of [frame, milliseconds]
+    var C = { l: 'closed', r: 'closed' };
+    var actions = [
+        [3, [[C, 140]]],                                                   // blink
+        [1, [[C, 110], [{}, 120], [C, 110]]],                              // double blink
+        [2, [[{ dx: -3 }, 650], [{ dx: 3 }, 650], [{ dx: 0 }, 150]]],      // look around
+        [1, [[{ dx: 0, dy: -2 }, 500], [{ dx: 0, dy: 2 }, 400]]],          // look up, then down
+        [1, [[{ r: 'closed', tilt: 8 }, 380]]],                            // wink
+        [2, [[{ l: 'happy', r: 'happy' }, 1000]]],                         // smile ^ ^
+        [1, [[{ l: 'wide', r: 'wide', mouth: 'o' }, 700], [C, 120]]],      // surprised
+        [1, [[{ tilt: -9 }, 600], [{ tilt: 9 }, 600]]]                     // head tilt
+    ];
+    var totalWeight = actions.reduce(function (n, a) { return n + a[0]; }, 0);
+
+    var timer = null, run = 0;
+
+    function play(steps, then) {
+        var id = ++run, i = 0;
+        busy = true;
+        (function next() {
+            if (id !== run) return;            // cancelled by a newer play()
+            if (i >= steps.length) { busy = false; show({}); then(); return; }
+            show(steps[i][0]);
+            timer = setTimeout(next, steps[i++][1]);
+        })();
+    }
+
+    function idle() {
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+            var r = Math.random() * totalWeight, a = 0;
+            while ((r -= actions[a][0]) > 0) a++;
+            play(actions[a][1], idle);
+        }, 1500 + Math.random() * 3000);
+    }
+
+    // Asleep: z count cycles 0 -> 1 -> 2 (background tabs tick about 1/s)
+    function sleep() {
+        var n = 0, id = ++run;
+        busy = true;
+        clearTimeout(timer);
+        (function tick() {
+            if (id !== run) return;
+            show({ l: 'closed', r: 'closed', dx: 0, dy: 1, z: n });
+            n = (n + 1) % 3;
+            timer = setTimeout(tick, 1000);
+        })();
+    }
+
+    document.addEventListener('visibilitychange', function () {
+        clearTimeout(timer);
+        if (document.hidden) { sleep(); return; }
+        // Wake up: surprised, blink, smile
+        play([[{ l: 'wide', r: 'wide', mouth: 'o', dx: 0, dy: 0 }, 500], [C, 120],
+              [{}, 150], [C, 120], [{ l: 'happy', r: 'happy' }, 900]], idle);
+    });
+
+    // Eyes follow the mouse (only when no action is playing)
+    var pending = false;
+    document.addEventListener('mousemove', function (e) {
+        gaze.dx = Math.round((e.clientX / window.innerWidth - 0.5) * 6);
+        gaze.dy = Math.round((e.clientY / window.innerHeight - 0.5) * 4);
+        if (busy || pending) return;
+        pending = true;
+        setTimeout(function () { pending = false; if (!busy) show({}); }, 80);
+    });
+
+    // Hello: a wink and a smile when the page opens
+    play([[{}, 800], [{ r: 'closed', tilt: 8 }, 400], [{ l: 'happy', r: 'happy' }, 900]], idle);
 })();

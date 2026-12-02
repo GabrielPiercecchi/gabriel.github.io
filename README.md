@@ -43,7 +43,7 @@ from Università Politecnica delle Marche.
 - 📄 **One-click CV download**
 - 🔗 **Link previews** for LinkedIn, WhatsApp, Teams and X (Open Graph)
 - 📱 **Responsive** layout for desktop, tablet and mobile
-- 🛡️ **Animated favicon** — the shield mascot blinks, and "sleeps" while you are on another tab
+- 🛡️ **Animated favicon** — the shield mascot follows the mouse with its eyes, blinks, winks, smiles and looks around, and falls asleep ("z z") while you are on another tab
 
 ## Built with
 
