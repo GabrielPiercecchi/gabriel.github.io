@@ -141,6 +141,85 @@ a:focus-visible {
     margin: 18px 0 28px;
 }
 
+/* Animated cover image ------------------------------------------------- */
+/* Only the lights move: the neon signs glow and flicker, the city lights
+   in the distance slowly brighten, a few stars twinkle. */
+
+.hero-cover {
+    position: relative;
+    display: inline-block;
+    width: 46%;
+    max-width: 520px;
+    line-height: 0;                /* no gap under the image */
+}
+
+.hero-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Light spots placed over the lights of the image (positions, size and
+   colour set inline in index.html). "screen" blending only brightens,
+   so the image looks lit from inside. */
+.hero-cover .glow {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--c) 0%, transparent 100%);
+    mix-blend-mode: screen;
+    opacity: 0.25;
+    pointer-events: none;
+}
+
+/* Neon sign: steady glow with a short flicker */
+.hero-cover .glow.neon {
+    animation: cover-neon 5s linear infinite;
+}
+
+/* Distant lights: slow breathing */
+.hero-cover .glow.depth {
+    animation: cover-depth 7s ease-in-out infinite;
+}
+
+.hero-cover .star {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 6px 2px rgba(125, 255, 234, 0.8);
+    opacity: 0;
+    animation: cover-twinkle 3.6s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes cover-neon {
+    0%, 60%, 100% { opacity: 0.55; }
+    62%           { opacity: 0.15; }
+    64%           { opacity: 0.6;  }
+    66%           { opacity: 0.2;  }
+    68%           { opacity: 0.55; }
+}
+
+@keyframes cover-depth {
+    0%, 100% { opacity: 0.15; }
+    50%      { opacity: 0.6;  }
+}
+
+@keyframes cover-twinkle {
+    0%, 100% { opacity: 0;   transform: scale(0.4); }
+    50%      { opacity: 0.9; transform: scale(1); }
+}
+
+/* Phones: the cover gets more room */
+@media only screen and (max-width: 600px) {
+    .hero-cover {
+        width: 80%;
+    }
+}
+
 
 /* 5. ABOUT ME
    ========================================================================== */
@@ -184,6 +263,35 @@ a:focus-visible {
 
 .career-item p {
     line-height: 1.75;
+}
+
+/* Certification title with a small badge image beside it */
+.cert-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cert-badge {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Hovering the certification makes the badge tilt and pop a little */
+.career-item:hover .cert-badge {
+    transform: rotate(-12deg) scale(1.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cert-badge {
+        transition: none;
+    }
+    .career-item:hover .cert-badge {
+        transform: none;
+    }
 }
 
 
@@ -491,6 +599,11 @@ html[data-theme="light"] .career-item {
     border-left-color: #b5b5b0;
 }
 
+/* Softer badge shadow on the light background */
+html[data-theme="light"] .cert-badge {
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+}
+
 /* Project cards */
 html[data-theme="light"] .project-card {
     background: #ffffff;
@@ -563,5 +676,11 @@ html[data-theme="light"] a:focus-visible {
 
     html {
         scroll-behavior: auto;
+    }
+
+    /* Static home cover: no glowing lights or twinkling stars */
+    .hero-cover .glow,
+    .hero-cover .star {
+        display: none;
     }
 }

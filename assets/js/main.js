@@ -8,6 +8,7 @@
      1. Footer year
      2. Active menu entry while scrolling
      3. Light / dark theme toggle
+     4. Animated favicon (the shield mascot blinks)
 
    Note: the saved theme is applied by a tiny inline script in the <head>
    of index.html, BEFORE the page is drawn. Doing it here (at the end of
@@ -125,4 +126,67 @@ document.getElementById('year').textContent =
     });
 
     render();   // show the right icon/label on page load
+})();
+
+
+/* 4. ANIMATED FAVICON
+   --------------------------------------------------------------------------
+   The shield mascot in the browser tab blinks every few seconds, and
+   closes its eyes ("sleeps") while the visitor is on another tab.
+
+   How: favicon.svg is loaded once, then two variants are built by
+   changing only the eyes (closed eyes = flat ellipses, no highlights).
+   The <link rel="icon" type="image/svg+xml"> is pointed at one of the
+   three versions as a data: URL.
+
+   Skipped when the visitor prefers reduced motion, or when the SVG
+   cannot be loaded (e.g. page opened as a local file): in both cases
+   the normal static favicon stays.
+   ========================================================================== */
+
+(function () {
+    var link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+    if (!link || !window.fetch) return;
+    if (window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    function toUrl(svg) {
+        return 'data:image/svg+xml,' + encodeURIComponent(svg);
+    }
+
+    fetch(link.href)
+        .then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (svg) {
+            // Closed eyes: flatten the eye ellipses and hide the white highlights
+            var closed = svg
+                .replace(/ry="4\.6"/g, 'ry="0.9"')
+                .replace(/r="1\.4"/g, 'r="0"');
+
+            var open = toUrl(svg);
+            var shut = toUrl(closed);
+            var timer = null;
+
+            function blink() {
+                link.href = shut;
+                setTimeout(function () {
+                    if (!document.hidden) link.href = open;
+                }, 160);
+                // Next blink after 2.5-6 s, so it does not look mechanical
+                timer = setTimeout(blink, 2500 + Math.random() * 3500);
+            }
+
+            // Other tab: sleep with eyes closed. Back on the page: wake up.
+            document.addEventListener('visibilitychange', function () {
+                clearTimeout(timer);
+                if (document.hidden) {
+                    link.href = shut;
+                } else {
+                    link.href = open;
+                    timer = setTimeout(blink, 1200);
+                }
+            });
+
+            timer = setTimeout(blink, 2000);
+        })
+        .catch(function () { /* keep the static favicon */ });
 })();

@@ -10,6 +10,7 @@
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gabriel-piercecchi-55945a357/)
 [![CV](https://img.shields.io/badge/CV-download-555555?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](assets/pdf/Gabriel_Piercecchi_CV.pdf)
 [![Claude Certified](https://img.shields.io/badge/Claude_Certified-Associate-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://www.credly.com/badges/2346c69f-88e6-441f-8cab-cc590b11cb9c)
+[![Claude Certified](https://img.shields.io/badge/Claude_Certified-Developer-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://www.credly.com/badges/4dc7af64-155b-46fe-bd89-2549870a17c1)
 
 </div>
 
@@ -30,7 +31,7 @@ from Università Politecnica delle Marche.
 | **Work Experience** | Cluster Reply, PRADA Group and earlier experience |
 | **Education** | MSc and BSc in Computer Engineering |
 | **Projects** | Master's thesis, blockchain supply chain, backend and other university projects |
-| **Certifications** | Claude Certified Associate – Foundations (Anthropic) |
+| **Certifications** | Claude Certified Developer – Foundations and Claude Certified Associate – Foundations (Anthropic) |
 | **Skills** | Same categories as the CV: security, cloud & AI, programming, data, tools |
 | **Languages** | Italian (native), English B2, Spanish B1 — CEFR levels |
 | **Contact** | Email, GitHub, LinkedIn and CV |
@@ -42,6 +43,7 @@ from Università Politecnica delle Marche.
 - 📄 **One-click CV download**
 - 🔗 **Link previews** for LinkedIn, WhatsApp, Teams and X (Open Graph)
 - 📱 **Responsive** layout for desktop, tablet and mobile
+- 🛡️ **Animated favicon** — the shield mascot blinks, and "sleeps" while you are on another tab
 
 ## Built with
 
@@ -58,7 +60,7 @@ from Università Politecnica delle Marche.
 │   ├── css/
 │   │   └── style.css             # all site styles (dark + light theme)
 │   ├── js/
-│   │   └── main.js               # footer year, active menu item, theme toggle
+│   │   └── main.js               # footer year, active menu item, theme toggle, animated favicon
 │   ├── icons/                    # shield mascot icon
 │   │   ├── favicon.svg           # modern browsers
 │   │   ├── favicon.ico           # older browsers
@@ -66,7 +68,8 @@ from Università Politecnica delle Marche.
 │   ├── img/
 │   │   ├── avatar.jpg            # sidebar photo
 │   │   ├── cover.webp            # home cover image
-│   │   └── og-image.jpg          # link preview (LinkedIn, WhatsApp...)
+│   │   ├── og-image.jpg          # link preview (LinkedIn, WhatsApp...)
+│   │   └── badges/               # certification badges (Credly)
 │   └── pdf/
 │       └── Gabriel_Piercecchi_CV.pdf
 ├── LICENSE
