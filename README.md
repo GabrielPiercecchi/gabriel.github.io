@@ -9,6 +9,7 @@
 [![Website](https://img.shields.io/badge/Website-visit-000000?style=for-the-badge&logo=googlechrome&logoColor=white)](https://gabrielpiercecchi.github.io/gabriel.github.io/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/gabriel-piercecchi-55945a357/)
 [![CV](https://img.shields.io/badge/CV-download-555555?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](assets/pdf/Gabriel_Piercecchi_CV.pdf)
+[![Claude Certified](https://img.shields.io/badge/Claude_Certified-Architect-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://www.credly.com/badges/0873cd7b-36d0-4024-8789-be06a8573d7d/public_url)
 [![Claude Certified](https://img.shields.io/badge/Claude_Certified-Associate-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://www.credly.com/badges/2346c69f-88e6-441f-8cab-cc590b11cb9c)
 [![Claude Certified](https://img.shields.io/badge/Claude_Certified-Developer-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://www.credly.com/badges/4dc7af64-155b-46fe-bd89-2549870a17c1)
 
@@ -31,7 +32,7 @@ from Università Politecnica delle Marche.
 | **Work Experience** | Cluster Reply, PRADA Group and earlier experience |
 | **Education** | MSc and BSc in Computer Engineering |
 | **Projects** | Master's thesis, blockchain supply chain, backend and other university projects |
-| **Certifications** | Claude Certified Developer – Foundations and Claude Certified Associate – Foundations (Anthropic) |
+| **Certifications** | Claude Certified Architect – Professional, Claude Certified Developer – Foundations and Claude Certified Associate – Foundations (Anthropic) |
 | **Skills** | Same categories as the CV: security, cloud & AI, programming, data, tools |
 | **Languages** | Italian (native), English B2, Spanish B1 — CEFR levels |
 | **Contact** | Email, GitHub, LinkedIn and CV |
