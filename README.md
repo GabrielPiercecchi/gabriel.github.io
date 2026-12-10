@@ -32,7 +32,7 @@ from Università Politecnica delle Marche.
 | **Work Experience** | Cluster Reply, PRADA Group and earlier experience |
 | **Education** | MSc and BSc in Computer Engineering |
 | **Projects** | Master's thesis, blockchain supply chain, backend and other university projects |
-| **Certifications** | Claude Certified Architect – Professional, Claude Certified Developer – Foundations and Claude Certified Associate – Foundations (Anthropic) |
+| **Certifications** | Claude Certified Architect – Professional and Claude Certified Associate – Foundations (Anthropic) |
 | **Skills** | Same categories as the CV: security, cloud & AI, programming, data, tools |
 | **Languages** | Italian (native), English B2, Spanish B1 — CEFR levels |
 | **Contact** | Email, GitHub, LinkedIn and CV |
