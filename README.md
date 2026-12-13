@@ -20,8 +20,8 @@
 ## About
 
 My personal portfolio website, hosted on **GitHub Pages**.
-I'm a Cybersecurity Consultant at **Cluster Reply**, focused on Microsoft Security,
-identity protection and cloud technologies, with an MSc in Computer and Automation Engineering
+I'm a Cybersecurity Consultant at **Cluster Reply**, focused on Microsoft Security
+and AI agents for security operations, with an MSc in Computer and Automation Engineering
 from Università Politecnica delle Marche.
 
 ## What's on the site
@@ -30,10 +30,10 @@ from Università Politecnica delle Marche.
 | --- | --- |
 | **About Me** | Short introduction, key milestones and CV download |
 | **Work Experience** | Cluster Reply, PRADA Group and earlier experience |
-| **Education** | MSc and BSc in Computer Engineering |
+| **Education** | MSc and BSc in Computer and Automation Engineering |
 | **Projects** | Master's thesis, blockchain supply chain, backend and other university projects |
 | **Certifications** | Claude Certified Architect – Professional, Claude Certified Developer – Professional and Claude Certified Associate – Foundations (Anthropic) |
-| **Skills** | Same categories as the CV: security, cloud & AI, programming, data, tools |
+| **Skills** | Same categories as the CV: Microsoft Security, AI & Agents, security tools, programming, data, development & tools |
 | **Languages** | Italian (native), English B2, Spanish B1 — CEFR levels |
 | **Contact** | Email, GitHub, LinkedIn and CV |
 
